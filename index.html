@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Hitung Utang PB</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+  }
+  h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 24px;
+  }
+  label {
+    display: block;
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  input[type="date"] {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+  button:active {
+    transform: scale(0.98);
+  }
+  .hasil {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+    border: 2px solid #e8ebff;
+    display: none;
+  }
+  .hasil.show {
+    display: block;
+  }
+  @media (max-width: 480px) {
+    .container {
+      padding: 20px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    input[type="date"], button {
+      font-size: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Hitung Utang PB</h2>
+  
+  <label>Tanggal Bebas PB:</label>
+  <input type="date" id="tanggal1">
+  
+  <label>Tanggal Bebas Murni:</label>
+  <input type="date" id="tanggal2">
+  <button onclick="hitungSelisih()">Hitung</button>
+  
+  <div class="hasil" id="hasil"></div>
+</div>
+
+<script>
+function hitungSelisih() {
+  const t1 = new Date(document.getElementById("tanggal1").value);
+  const t2 = new Date(document.getElementById("tanggal2").value);
+  const hasilDiv = document.getElementById("hasil");
+  
+  if (!t1 || !t2 || isNaN(t1) || isNaN(t2)) {
+    hasilDiv.classList.remove("show");
+    return alert("Pilih kedua tanggal!");
+  }
+
+  let totalHari = Math.floor((t2 - t1) / (1000 * 60 * 60 * 24));
+  const tahun = Math.floor(totalHari / 360);
+  totalHari %= 360;
+  const bulan = Math.floor(totalHari / 30);
+  const hari = totalHari % 30;
+
+  hasilDiv.innerText = `Selisih: ${tahun} tahun, ${bulan} bulan, ${hari} hari`;
+  hasilDiv.classList.add("show");
+}
+</script>
+</body>
+</html>
